@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Independent 3 - Class 9 | Colombo Americano Cali</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Nunito', sans-serif; }
+        h1, h2, h3, h4, h5, .font-poppins { font-family: 'Poppins', sans-serif; }
+        
+        .tab-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .flip-card { perspective: 1000px; cursor: pointer; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; border-radius: 1rem; }
+        .flip-card-front { background-color: #f8fafc; border: 2px solid #e2e8f0; }
+        .flip-card-back { background-color: #4f46e5; color: white; transform: rotateY(180deg); }
+
+        /* Reading Highlighter */
+        .glossary-word { border-bottom: 2px dashed #4f46e5; cursor: help; position: relative; font-weight: 600; color: #4f46e5; }
+        
+        /* Check-in Cards */
+        .emotion-card { transition: all 0.3s ease; }
+        .emotion-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
+        .emotion-card.selected { border-color: #10b981; background-color: #ecfdf5; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-gradient-to-br from-indigo-900 via-blue-900 to-slate-900 text-white shadow-xl relative overflow-hidden border-b-4 border-emerald-400">
+        <div class="absolute top-0 right-0 w-full h-full opacity-10 pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 py-8 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                <div>
+                    <h2 class="text-emerald-400 text-lg md:text-xl font-black uppercase tracking-widest flex items-center gap-2 mb-1">
+                        <span class="text-2xl">🏛️</span> Colombo Americano Cali
+                    </h2>
+                    <h1 class="text-4xl md:text-5xl font-poppins font-extrabold mt-1 tracking-tight drop-shadow-md">Independent 3 <span class="text-indigo-400 font-light">|</span> Class 9</h1>
+                </div>
+                <div class="text-left md:text-right mt-4 md:mt-0 bg-white/10 p-4 rounded-xl backdrop-blur-md border border-white/20 shadow-lg">
+                    <span class="bg-emerald-400 text-emerald-950 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">Low B2</span>
+                    <p class="text-sm mt-2 text-indigo-100 font-medium flex items-center gap-2">
+                        <span class="text-lg">🏃‍♂️</span> Unit 2: Sports Update (Part 1)
+                    </p>
+                </div>
+            </div>
+            
+            <div class="bg-slate-900/60 backdrop-blur-sm rounded-xl p-5 shadow-inner border border-slate-600/50">
+                <h3 class="font-bold text-lg mb-3 flex items-center gap-2 text-indigo-50"><span>🎯</span> Today's Communicative Objectives:</h3>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm font-medium text-indigo-100">
+                    <li class="flex items-center gap-2"><span class="text-emerald-400 text-xl">💚</span> Express emotions and support peers after a crisis.</li>
+                    <li class="flex items-center gap-2"><span class="text-emerald-400 text-xl">⚖️</span> Debate the ethics of dangerous sports.</li>
+                    <li class="flex items-center gap-2"><span class="text-emerald-400 text-xl">📖</span> Read and comprehend scientific texts (Biomechanics).</li>
+                    <li class="flex items-center gap-2"><span class="text-emerald-400 text-xl">🕵️‍♂️</span> Identify opinions and arguments in a text.</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <nav class="bg-white shadow-md sticky top-0 z-50 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex overflow-x-auto space-x-2 py-3 scrollbar-hide">
+                <button onclick="openTab('checkin')" class="tab-btn active px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap bg-emerald-600 text-white transition-all shadow-md hover:bg-emerald-700">1. Checking In 💚</button>
+                <button onclick="openTab('intro')" class="tab-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all">2. Dangerous Sports ⚠️</button>
+                <button onclick="openTab('reading')" class="tab-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all">3. Biomechanics 🏃‍♂️</button>
+                <button onclick="openTab('comprehension')" class="tab-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all">4. Analysis 🧠</button>
+                <button onclick="openTab('wrapup')" class="tab-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all">5. Wrap-up 🏁</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-6xl mx-auto px-4 py-8 w-full">
+
+        <section id="checkin" class="tab-content active">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mb-8">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="text-6xl block mb-4">💚</span>
+                    <h2 class="text-3xl font-poppins font-extrabold text-emerald-700 mb-4">Welcome Back. How are you?</h2>
+                    <p class="text-lg text-slate-600">Last week was difficult for our country and our community due to the earthquake. Before we jump into English, we want to take a moment to reconnect. It is completely okay if you are still feeling stressed, anxious, or tired. Let's support each other.</p>
+                </div>
+
+                <div class="bg-emerald-50 rounded-2xl p-6 md:p-8 border border-emerald-100 mb-10">
+                    <h3 class="font-bold text-emerald-900 text-xl mb-4 text-center">How have you been feeling this past week?</h3>
+                    <p class="text-center text-emerald-700 text-sm mb-6">Click on the card that best describes your feelings to see some helpful English phrases for conversation.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Feeling 1 -->
+                        <div class="emotion-card bg-white p-5 rounded-xl border-2 border-slate-200 cursor-pointer text-center" onclick="showEmotionPhrases('anxious')">
+                            <span class="text-4xl block mb-2">😰</span>
+                            <h4 class="font-bold text-slate-800">Anxious / Stressed</h4>
+                        </div>
+                        <!-- Feeling 2 -->
+                        <div class="emotion-card bg-white p-5 rounded-xl border-2 border-slate-200 cursor-pointer text-center" onclick="showEmotionPhrases('relieved')">
+                            <span class="text-4xl block mb-2">😮‍💨</span>
+                            <h4 class="font-bold text-slate-800">Relieved / Safe</h4>
+                        </div>
+                        <!-- Feeling 3 -->
+                        <div class="emotion-card bg-white p-5 rounded-xl border-2 border-slate-200 cursor-pointer text-center" onclick="showEmotionPhrases('tired')">
+                            <span class="text-4xl block mb-2">🥱</span>
+                            <h4 class="font-bold text-slate-800">Exhausted / Tired</h4>
+                        </div>
+                        <!-- Feeling 4 -->
+                        <div class="emotion-card bg-white p-5 rounded-xl border-2 border-slate-200 cursor-pointer text-center" onclick="showEmotionPhrases('distracted')">
+                            <span class="text-4xl block mb-2">😶‍🌫️</span>
+                            <h4 class="font-bold text-slate-800">Distracted</h4>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Phrases Display -->
+                    <div id="emotion-phrases" class="mt-8 bg-white p-6 rounded-xl border border-emerald-200 shadow-inner hidden">
+                        <h4 id="phrase-title" class="font-bold text-emerald-800 mb-3 border-b border-emerald-100 pb-2">Useful Language</h4>
+                        <ul id="phrase-list" class="space-y-3 text-slate-700 italic font-medium">
+                            <!-- JS will populate this -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-lg">
+                    <h3 class="text-xl font-bold text-amber-400 mb-4 flex items-center gap-2"><span class="text-2xl">🗣️</span> Peer Check-in</h3>
+                    <p class="text-slate-300 mb-6">Your teacher will put you in small groups. Take 5-10 minutes to just talk. You can use the phrases above. Ask each other:</p>
+                    <ul class="space-y-3 text-indigo-200 bg-slate-800 p-5 rounded-lg border border-slate-700">
+                        <li class="flex items-start gap-2"><span>💬</span> <em>"How did you and your family handle the situation last week?"</em></li>
+                        <li class="flex items-start gap-2"><span>💬</span> <em>"What has helped you stay calm or distracted?"</em></li>
+                        <li class="flex items-start gap-2"><span>💬</span> <em>"Is there anything positive you noticed during this time?" (e.g., neighbors helping each other)</em></li>
+                    </ul>
+                </div>
+
+                <div class="mt-8 text-center p-4 bg-slate-100 rounded-lg text-slate-500 font-medium border border-slate-200">
+                    "Thank you for sharing and supporting each other. Whenever you are ready, let's gently move into Unit 2." 👉 <span class="text-emerald-600 font-bold cursor-pointer hover:underline" onclick="openTab('intro')">Go to Unit 2</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="intro" class="tab-content">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <h2 class="text-3xl font-poppins font-bold text-indigo-800 mb-2">Unit 2: Sports Update 🏃‍♀️</h2>
+                <p class="text-slate-600 mb-8">Welcome to Unit 2! To start, we are going to talk about sports, competition, and danger.</p>
+                
+                <!-- Brainstorm -->
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 mb-10 shadow-sm">
+                    <h3 class="font-bold text-indigo-900 text-lg mb-4 flex items-center gap-2"><span class="text-2xl">🧠</span> What do you already know?</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-sm text-slate-700 mb-3">1. Think about the most popular sports in Colombia. Why are they popular?</p>
+                            <input type="text" class="w-full p-3 border border-slate-300 rounded focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="e.g., Soccer, Cycling, Roller Skating...">
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-700 mb-3">2. Are any of those popular sports dangerous for the athletes?</p>
+                            <input type="text" class="w-full p-3 border border-slate-300 rounded focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="e.g., Cycling down mountains is risky...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Debate Prep -->
+                <div class="bg-slate-900 text-white rounded-2xl p-6 md:p-10 shadow-xl relative overflow-hidden mb-8">
+                    <!-- Decor -->
+                    <div class="absolute -right-10 -bottom-10 text-9xl opacity-5">🥊</div>
+                    
+                    <div class="text-center mb-8">
+                        <span class="bg-amber-500 text-slate-900 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider">The Big Debate</span>
+                        <h3 class="text-2xl md:text-3xl font-serif italic mt-4 mb-2">"Sports that are dangerous for people or animals should be banned."</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Agree -->
+                        <div class="bg-emerald-900/40 border border-emerald-500/50 p-5 rounded-xl hover:bg-emerald-900/60 transition cursor-pointer" onclick="toggleDebateSection('agree')">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="font-bold text-emerald-400 text-lg">👍 I Agree (Ban them)</h4>
+                                <span class="text-xl">➕</span>
+                            </div>
+                            <div id="debate-agree" class="hidden mt-4 space-y-2 text-sm text-emerald-100">
+                                <p>• Human life and health are more important than entertainment.</p>
+                                <p>• Animals cannot choose to participate, so it is unethical.</p>
+                                <p>• The medical costs for severe injuries impact society.</p>
+                            </div>
+                        </div>
+                        <!-- Disagree -->
+                        <div class="bg-red-900/40 border border-red-500/50 p-5 rounded-xl hover:bg-red-900/60 transition cursor-pointer" onclick="toggleDebateSection('disagree')">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="font-bold text-red-400 text-lg">👎 I Disagree (Don't ban)</h4>
+                                <span class="text-xl">➕</span>
+                            </div>
+                            <div id="debate-disagree" class="hidden mt-4 space-y-2 text-sm text-red-100">
+                                <p>• Cultural traditions and popular preferences matter (e.g., Bullfighting, Boxing).</p>
+                                <p>• These sports provide huge economic opportunities for poor athletes.</p>
+                                <p>• Athletes know the risks; adults can make their own choices.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-900 text-white rounded-2xl p-6 md:p-8 shadow-lg border border-indigo-700">
+                    <h3 class="font-bold text-amber-400 text-xl mb-4 flex items-center gap-2"><span>💬</span> Debate Toolkit: Speak Your Mind</h3>
+                    <p class="text-indigo-200 text-sm mb-6">Discuss the topic in your groups. Try to persuade others to your point of view using the expressions below!</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm mb-6">
+                        <!-- Expressing Opinion -->
+                        <div class="bg-indigo-800/80 p-4 rounded-xl border border-indigo-600">
+                            <h5 class="font-bold text-emerald-400 mb-3 border-b border-indigo-500/50 pb-2">Expressing Opinion</h5>
+                            <ul class="space-y-2 text-indigo-100">
+                                <li>👉 "I strongly believe that..."</li>
+                                <li>👉 "From my point of view..."</li>
+                                <li>👉 "It seems clear to me that..."</li>
+                            </ul>
+                        </div>
+                        <!-- Agreeing / Disagreeing -->
+                        <div class="bg-indigo-800/80 p-4 rounded-xl border border-indigo-600">
+                            <h5 class="font-bold text-amber-400 mb-3 border-b border-indigo-500/50 pb-2">Agreeing & Disagreeing</h5>
+                            <ul class="space-y-2 text-indigo-100">
+                                <li>👉 "I completely agree with you."</li>
+                                <li>👉 "That's a valid point, but..."</li>
+                                <li>👉 "I see what you're saying; however..."</li>
+                            </ul>
+                        </div>
+                        <!-- Sample Argument -->
+                        <div class="bg-indigo-800/80 p-4 rounded-xl border border-indigo-600">
+                            <h5 class="font-bold text-rose-400 mb-3 border-b border-indigo-500/50 pb-2">Sample Argument</h5>
+                            <p class="text-indigo-100 italic leading-relaxed">
+                                "I strongly believe that dangerous sports should be banned because human life is more important than entertainment. For example, severe injuries can cause permanent damage. What do you think?"
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/10 p-4 rounded-lg text-sm border border-white/20">
+                        <strong class="text-amber-300">🔥 Bonus Debate Topics:</strong> 
+                        <span class="text-indigo-100 ml-2">1. Should extreme sports be in the Olympics? | 2. Should transgender people participate in sports competitions?</span>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center p-4 bg-slate-100 rounded-lg text-slate-500 font-medium border border-slate-200">
+                    "If we don't ban dangerous sports, how can we make them safer? Science has the answer." 👉 <span class="text-indigo-600 font-bold cursor-pointer hover:underline" onclick="openTab('reading')">Go to Reading</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="reading" class="tab-content">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                
+                <h2 class="text-3xl font-poppins font-bold text-indigo-800 mb-6">The Science of Movement 🏃‍♂️</h2>
+                
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <!-- Left: Reading Text -->
+                    <div class="lg:w-2/3">
+                        <div class="bg-slate-50 rounded-xl p-6 md:p-8 border border-slate-200 shadow-inner relative text-slate-800 font-serif leading-relaxed">
+                            <div class="absolute top-4 right-4 bg-white text-indigo-700 text-xs font-bold px-3 py-1 rounded shadow-sm border border-slate-200">
+                                Scan the text! 👀
+                            </div>
+                            
+                            <h3 class="text-2xl font-poppins font-black text-slate-900 mb-1">Applications and Issues in Biomechanics</h3>
+                            <p class="text-sm text-slate-500 italic mb-8 pb-4 border-b border-slate-300">by Bruce Martin</p>
+
+                            <div class="space-y-6 text-md">
+                                <p><span class="float-left bg-indigo-600 text-white font-bold text-xs px-2 py-1 rounded mr-3 mt-1 font-sans">1</span> The field of <span class="glossary-word" onclick="showGlossary('biomechanics')">biomechanics</span> is increasingly important in the modern world. Biomechanics is the science of movement of humans and animals. It combines ideas from physics, engineering, and biology in order to understand how internal and external forces interact during different types of movement. Biomechanics is important in fields as varied as office furniture design, physical therapy, medical equipment design, and perhaps most extensively, sports and exercise science.</p>
+
+                                <p><span class="float-left bg-indigo-600 text-white font-bold text-xs px-2 py-1 rounded mr-3 mt-1 font-sans">2</span> In sports, biomechanics has many different applications. First, it is used to study athletes' movement in order to help them improve their performance. For example, an American football coach records the players as they pass the ball in order to analyze the position and movement of the passers' heads, arms, or feet. This allows coaches to observe players passing the ball from many different angles and to recognize problems that can be corrected to make their passing more effective.</p>
+
+                                <p><span class="float-left bg-indigo-600 text-white font-bold text-xs px-2 py-1 rounded mr-3 mt-1 font-sans">3</span> Sports equipment manufacturers spend years trying to come up with new types of shoes, clothing, and equipment that will improve athletic performance, and biomechanics helps designers know what types of movements will be most useful. In today's high-tech world, athletes have an easier time getting to the top in their sports if they have the latest, best equipment. We see athletes of all types breaking more and more records in part because of technical <span class="glossary-word" onclick="showGlossary('innovation')">innovations</span> in their clothing and equipment.</p>
+
+                                <p><span class="float-left bg-indigo-600 text-white font-bold text-xs px-2 py-1 rounded mr-3 mt-1 font-sans">4</span> Finally, one of the most important applications of biomechanics is in the area of sports injuries, both in prevention and treatment. Research in the field of biomechanics helps coaches and sports doctors understand the types of movements and impacts that cause injuries. By studying how muscles, tendons, and ligaments move and <span class="glossary-word" onclick="showGlossary('exert')">exert</span> force, medical professionals can decrease the frequency of injuries. Furthermore, biomechanics plays a big role when injuries do occur. Using modern physical therapy techniques and equipment often means that athletes have less difficulty recovering from injuries than in the past.</p>
+
+                                <p><span class="float-left bg-indigo-600 text-white font-bold text-xs px-2 py-1 rounded mr-3 mt-1 font-sans">5</span> Biomechanics has helped sports and athletes in many ways. Nevertheless, there is a disadvantage to the advances in biomechanics. While movement studies produce better equipment and some safer processes in sports, they also increase athletic ability in ways that make certain sports more dangerous. One example is American football. Players are bigger and stronger than they used to be, and they understand how to use their bodies for maximum efficiency. Some say this has led to an increase in injuries in this sport.</p>
+
+                                <p><span class="float-left bg-indigo-600 text-white font-bold text-xs px-2 py-1 rounded mr-3 mt-1 font-sans">6</span> Constant advances in biomechanics and other sciences make sports more exciting for fans. If sports are exciting, then more fans watch. Advertisers pay to advertise during televised sports events, and fans pay to attend or watch those events, so everyone is happy. We can't discount the importance of fans' enthusiasm, but should there be limits to improving performance? Should a better understanding of the physics of injuries lead to a ban on tackling in American football or heading in soccer? Is it difficult for many fans to imagine sitting around watching football or soccer without those things, but is it <span class="glossary-word" onclick="showGlossary('ethical')">ethical</span> to allow players to continue to do things that may permanently damage their health?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Glossary & Tools -->
+                    <div class="lg:w-1/3 space-y-6">
+                        <div class="bg-indigo-900 text-white rounded-xl p-6 shadow-lg sticky top-24">
+                            <h4 class="font-bold text-amber-400 mb-4 text-lg border-b border-indigo-700 pb-2 flex items-center gap-2">
+                                <span>📖</span> Interactive Glossary
+                            </h4>
+                            <p class="text-sm text-indigo-200 mb-4">Click on the blue dashed words in the text to see their definitions here.</p>
+                            
+                            <div id="glossary-display" class="bg-indigo-950 p-4 rounded-lg border border-indigo-800 min-h-[100px] flex items-center justify-center text-center">
+                                <span class="text-indigo-400/50 italic text-sm">Select a word...</span>
+                            </div>
+                            
+                            <!-- Static Glossary (Hidden fallback) -->
+                            <div class="hidden">
+                                <ul>
+                                    <li id="def-ethical"><strong>ethical (adj.):</strong> in a way that is right or morally correct.</li>
+                                    <li id="def-exert"><strong>exert (v.):</strong> to use influence, force, or energy to make something happen.</li>
+                                    <li id="def-innovation"><strong>innovation (n.):</strong> a new idea, product, or way of doing something.</li>
+                                    <li id="def-biomechanics"><strong>biomechanics (n.):</strong> the science of movement of humans and animals.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 bg-slate-900 rounded-2xl p-6 md:p-8 shadow-xl text-white relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 text-9xl opacity-5 pointer-events-none">📝</div>
+                    <h3 class="text-2xl font-bold text-amber-400 mb-3 flex items-center gap-3">
+                        <span>📝</span> Class 8 Recap: The Summary Challenge
+                    </h3>
+                    <p class="text-slate-300 mb-6">
+                        Let's connect this to our last class! Use your <strong>Skimming</strong> and <strong>Scanning</strong> skills to extract the core ideas of this text. Write a 2-3 sentence summary in your own words. Remember the golden rules: Cut the fluff, use your own words, and no opinions!
+                    </p>
+                    
+                    <textarea class="w-full h-28 bg-slate-800 border border-slate-600 rounded-xl p-4 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 mb-4 transition" placeholder="Write your summary here..."></textarea>
+                    
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <button onclick="document.getElementById('sample-summary').classList.toggle('hidden')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-6 rounded-full transition shadow-md">
+                            Show Sample Summary 👀
+                        </button>
+                    </div>
+
+                    <div id="sample-summary" class="hidden mt-6 bg-indigo-900/80 border border-indigo-500 p-5 rounded-xl text-sm text-indigo-100 shadow-inner">
+                        <span class="font-bold text-amber-400 block mb-2 uppercase tracking-wider text-xs">Model Answer:</span> 
+                        Biomechanics is the science of human and animal movement, combining physics and biology. It is widely used in sports to improve athlete performance, design better equipment, and treat injuries. However, while these advancements improve sports, they can also make them more dangerous by creating stronger, faster athletes, raising ethical questions about safety.
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center p-4 bg-slate-100 rounded-lg text-slate-500 font-medium border border-slate-200">
+                    "Read the text carefully! When you are ready, let's analyze the author's main points." 👉 <span class="text-indigo-600 font-bold cursor-pointer hover:underline" onclick="openTab('comprehension')">Go to Analysis</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="comprehension" class="tab-content">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                
+                <h2 class="text-3xl font-poppins font-bold text-indigo-800 mb-6">Analyzing the Text 🧠</h2>
+                
+                <!-- Part C: Notes -->
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 mb-10">
+                    <h3 class="font-bold text-indigo-900 text-xl mb-2">Part 1: Complete the Notes</h3>
+                    <p class="text-slate-600 mb-6 text-sm">Read the article again. Try to complete these notes with your own words. Click "Check" to see the suggested answers.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                            <div class="font-bold text-slate-700 text-sm md:text-right">A definition of biomechanics:</div>
+                            <div class="md:col-span-2">
+                                <input type="text" class="w-full p-2 border border-slate-300 rounded focus:ring-2 focus:ring-indigo-400 outline-none" placeholder="Type here...">
+                                <div class="suggested-answer hidden mt-2 text-sm text-emerald-700 bg-emerald-50 p-2 rounded border border-emerald-200 font-medium">✅ The science of movement of humans and animals.</div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                            <div class="font-bold text-slate-700 text-sm md:text-right">Sciences included:</div>
+                            <div class="md:col-span-2">
+                                <input type="text" class="w-full p-2 border border-slate-300 rounded focus:ring-2 focus:ring-indigo-400 outline-none" placeholder="Type here...">
+                                <div class="suggested-answer hidden mt-2 text-sm text-emerald-700 bg-emerald-50 p-2 rounded border border-emerald-200 font-medium">✅ Physics, engineering, and biology.</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                            <div class="font-bold text-slate-700 text-sm md:text-right">General uses:</div>
+                            <div class="md:col-span-2">
+                                <input type="text" class="w-full p-2 border border-slate-300 rounded focus:ring-2 focus:ring-indigo-400 outline-none" placeholder="Type here...">
+                                <div class="suggested-answer hidden mt-2 text-sm text-emerald-700 bg-emerald-50 p-2 rounded border border-emerald-200 font-medium">✅ Office furniture, physical therapy, medical equipment, sports.</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                            <div class="font-bold text-slate-700 text-sm md:text-right">Applications in sports:</div>
+                            <div class="md:col-span-2">
+                                <input type="text" class="w-full p-2 border border-slate-300 rounded focus:ring-2 focus:ring-indigo-400 outline-none" placeholder="Type here...">
+                                <div class="suggested-answer hidden mt-2 text-sm text-emerald-700 bg-emerald-50 p-2 rounded border border-emerald-200 font-medium">✅ Improve performance, design new equipment, prevent/treat injuries.</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                            <div class="font-bold text-slate-700 text-sm md:text-right">A negative effect:</div>
+                            <div class="md:col-span-2">
+                                <input type="text" class="w-full p-2 border border-slate-300 rounded focus:ring-2 focus:ring-indigo-400 outline-none" placeholder="Type here...">
+                                <div class="suggested-answer hidden mt-2 text-sm text-emerald-700 bg-emerald-50 p-2 rounded border border-emerald-200 font-medium">✅ It increases athletic ability (bigger/stronger players), making sports more dangerous.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 text-right">
+                        <button onclick="toggleSuggestedAnswers()" class="bg-indigo-600 text-white font-bold px-6 py-2 rounded shadow hover:bg-indigo-700 transition">Show Suggested Answers</button>
+                    </div>
+                </div>
+
+                <!-- Part D: Identifying Opinions -->
+                <div class="bg-amber-50 p-6 rounded-xl border border-amber-200">
+                    <h3 class="font-bold text-amber-900 text-xl mb-4 flex items-center gap-2"><span>🕵️‍♂️</span> Part 2: Reading Skill - Identify Opinions</h3>
+                    <p class="text-slate-700 mb-6">Look back at the journal article, specifically paragraphs 5 and 6. Discuss these questions with your partner.</p>
+                    
+                    <div class="space-y-4">
+                        <!-- Q1 -->
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-amber-100">
+                            <p class="font-bold text-slate-800 mb-3">1. In paragraph 5, how does the writer indicate that he is not the only one who thinks greater efficiency causes more injuries?</p>
+                            <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="text-xs bg-amber-200 text-amber-900 font-bold px-3 py-1.5 rounded hover:bg-amber-300">Reveal Hint</button>
+                            <div class="hidden mt-3 p-3 bg-slate-50 border border-slate-200 rounded text-sm text-slate-600">
+                                Look at the last sentence of paragraph 5. He uses the phrase <em>"Some say this has led to..."</em> instead of "I believe this has led to...".
+                            </div>
+                        </div>
+                        <!-- Q2 -->
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-amber-100">
+                            <p class="font-bold text-slate-800 mb-3">2. Does the writer think biomechanics has had ONLY positive effects on sports? What example does he use?</p>
+                            <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="text-xs bg-amber-200 text-amber-900 font-bold px-3 py-1.5 rounded hover:bg-amber-300">Reveal Hint</button>
+                            <div class="hidden mt-3 p-3 bg-slate-50 border border-slate-200 rounded text-sm text-slate-600">
+                                No, he says "Nevertheless, there is a disadvantage...". He uses the example of American Football, where players are now so big and fast that tackles cause worse injuries.
+                            </div>
+                        </div>
+                        <!-- Q3 -->
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-amber-100">
+                            <p class="font-bold text-slate-800 mb-3">3. What is the purpose of the questions in the last paragraph?</p>
+                            <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="text-xs bg-amber-200 text-amber-900 font-bold px-3 py-1.5 rounded hover:bg-amber-300">Reveal Hint</button>
+                            <div class="hidden mt-3 p-3 bg-slate-50 border border-slate-200 rounded text-sm text-slate-600">
+                                The author doesn't have the perfect answer. He asks these questions to make the reader think critically about the <em>ethics</em> of allowing humans to permanently damage their health for entertainment.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 bg-gradient-to-br from-emerald-700 to-teal-900 p-6 md:p-8 rounded-2xl shadow-xl text-white relative overflow-hidden">
+                    <div class="absolute -right-4 -bottom-4 text-9xl opacity-10 pointer-events-none">🦈</div>
+                    
+                    <h3 class="font-poppins font-bold text-3xl mb-3 flex items-center gap-3">
+                        <span>🦈</span> Part 3: Biomechanics Shark Tank!
+                    </h3>
+                    <p class="text-emerald-100 mb-8 text-lg">
+                        Time to get creative! Work with your group. You are a team of sports biomechanics engineers. Choose a dangerous sport and invent a new piece of equipment (or modify an existing one) to make it safer <strong>without</strong> making it boring!
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-white/10 p-5 rounded-xl border border-white/20 backdrop-blur-sm">
+                            <h4 class="font-bold text-amber-400 mb-4 uppercase tracking-wider text-sm flex items-center gap-2"><span>📋</span> Prepare your 1-minute pitch:</h4>
+                            <ul class="space-y-4 text-sm text-emerald-50">
+                                <li><strong class="text-white block mb-1">1. The Sport & Problem:</strong> What sport did you choose, and what specific injuries usually happen?</li>
+                                <li><strong class="text-white block mb-1">2. Your Innovation:</strong> What is your product called? What does it look like?</li>
+                                <li><strong class="text-white block mb-1">3. The Biomechanics:</strong> How does it work? (e.g., "It reduces the force of impact...", "It supports the ligaments...")</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-emerald-950/60 p-5 rounded-xl border border-emerald-500/30 flex flex-col justify-center">
+                            <h4 class="font-bold text-emerald-400 mb-3 text-sm uppercase tracking-wider flex items-center gap-2"><span>🎤</span> Sample Pitch</h4>
+                            <p class="text-emerald-100 text-sm italic leading-relaxed">
+                                "Hello Sharks! In American Football, players suffer severe concussions. Today, we are pitching the <strong>'Impact-Absorb Helmet 3000'</strong>. It uses a revolutionary liquid-gel layer on the outside. When a player is hit, the gel instantly hardens and distributes the force away from the brain, drastically reducing internal movement. We believe this innovation will save the sport!"
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button onclick="alert('Prepare your pitches! Who wants to present first?')" class="bg-amber-500 hover:bg-amber-400 text-emerald-950 font-black py-3 px-8 rounded-full shadow-[0_0_15px_rgba(245,158,11,0.5)] transform hover:scale-105 transition-all text-lg">
+                            We are ready to pitch! 🚀
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center p-4 bg-slate-100 rounded-lg text-slate-500 font-medium border border-slate-200">
+                    "Excellent analysis! You've mastered the reading for this lesson. Let's finish up." 👉 <span class="text-indigo-600 font-bold cursor-pointer hover:underline" onclick="openTab('wrapup')">Go to Wrap-up</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="wrapup" class="tab-content">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 text-center max-w-2xl mx-auto">
+                <span class="text-6xl block mb-4">🏆</span>
+                <h2 class="text-3xl font-poppins font-bold text-indigo-800 mb-4">Class Complete!</h2>
+                <p class="text-lg text-slate-600 mb-8">Thank you for joining today, for sharing your feelings, and for working hard on the reading analysis. We are proud of you!</p>
+                
+                <div class="bg-indigo-50 border-t-4 border-indigo-500 rounded-b-lg p-6 text-left shadow-sm mb-8">
+                    <h3 class="font-bold text-indigo-900 text-lg mb-3">Exit Ticket 🎟️</h3>
+                    <p class="text-slate-700 mb-4">Before you disconnect, send a message in the chat answering this question:</p>
+                    <div class="bg-white p-4 rounded border border-indigo-100 text-center shadow-inner">
+                        <p class="font-bold text-indigo-800">"If you were a sports biomechanic, which sport would you want to make safer, and how?"</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-white rounded-xl p-5 shadow-lg relative overflow-hidden text-left">
+                    <h3 class="font-bold text-amber-400 mb-2">👀 Coming next class:</h3>
+                    <p class="text-sm text-slate-300">We split Lesson 1 in half! Next class we will dive into the Vocabulary (Nouns vs. Verbs), Pronunciation stress, and we will learn how to use Verbs + Gerunds.</p>
+                </div>
+                
+                <p class="mt-8 text-slate-500 font-medium">Take care, stay safe, and see you next class! 👋</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-slate-400 py-6 text-center text-sm mt-auto border-t border-slate-800">
+        <p>Colombo Americano Cali • Independent 3 • Class 9</p>
+    </footer>
+
+    <script>
+        function openTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                // Reset standard tabs
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md', 'bg-emerald-600', 'hover:bg-emerald-700');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            
+            const activeBtn = Array.from(document.querySelectorAll('.tab-btn')).find(btn => btn.getAttribute('onclick').includes(tabId));
+            if(activeBtn) {
+                activeBtn.classList.remove('bg-slate-100', 'text-slate-600');
+                // Special color for Check-in tab
+                if(tabId === 'checkin') {
+                    activeBtn.classList.add('bg-emerald-600', 'text-white', 'shadow-md', 'hover:bg-emerald-700');
+                } else {
+                    activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const emotionData = {
+            anxious: [
+                "To be honest, I felt really anxious when it happened.",
+                "I've had a hard time sleeping properly.",
+                "Whenever I hear a loud noise, I get a little stressed.",
+                "Talking to my family has helped calm my nerves."
+            ],
+            relieved: [
+                "Thankfully, everyone in my family is safe.",
+                "I felt a huge sense of relief when I checked my house and nothing was broken.",
+                "I'm just grateful that it wasn't worse.",
+                "Returning to a normal routine is helping me feel secure."
+            ],
+            tired: [
+                "I feel completely exhausted from the stress.",
+                "My brain feels foggy today; I just need some rest.",
+                "I haven't had much energy to do homework or work.",
+                "I am taking things one day at a time right now."
+            ],
+            distracted: [
+                "I've been finding it really hard to focus on normal things.",
+                "My mind keeps wandering back to what happened.",
+                "I've been using video games/movies to distract myself.",
+                "It's weird trying to act normal when things feel strange."
+            ]
+        };
+
+        function showEmotionPhrases(emotion) {
+            // UI Toggle
+            document.querySelectorAll('.emotion-card').forEach(card => card.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            
+            // Show phrases
+            const container = document.getElementById('emotion-phrases');
+            const list = document.getElementById('phrase-list');
+            
+            list.innerHTML = '';
+            emotionData[emotion].forEach(phrase => {
+                list.innerHTML += `<li>" ${phrase} "</li>`;
+            });
+            
+            container.classList.remove('hidden');
+            container.classList.add('animate-[fadeIn_0.5s_ease-in-out]');
+        }
+
+        function toggleDebateSection(section) {
+            const el = document.getElementById(`debate-${section}`);
+            const icon = event.currentTarget.querySelector('span.text-xl');
+            
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                icon.innerText = '➖';
+            } else {
+                el.classList.add('hidden');
+                icon.innerText = '➕';
+            }
+        }
+
+        function showGlossary(word) {
+            const display = document.getElementById('glossary-display');
+            const defText = document.getElementById(`def-${word}`).innerHTML;
+            
+            display.innerHTML = `<p class="text-left">${defText}</p>`;
+            display.classList.add('bg-indigo-800');
+            display.classList.remove('bg-indigo-950');
+            
+            setTimeout(() => {
+                display.classList.remove('bg-indigo-800');
+                display.classList.add('bg-indigo-950');
+            }, 300);
+        }
+
+        function toggleSuggestedAnswers() {
+            const answers = document.querySelectorAll('.suggested-answer');
+            const btn = event.currentTarget;
+            
+            let isHidden = answers[0].classList.contains('hidden');
+            
+            answers.forEach(ans => {
+                if(isHidden) {
+                    ans.classList.remove('hidden');
+                } else {
+                    ans.classList.add('hidden');
+                }
+            });
+            
+            if(isHidden) {
+                btn.innerText = "Hide Suggested Answers";
+                btn.classList.replace('bg-indigo-600', 'bg-slate-600');
+                btn.classList.replace('hover:bg-indigo-700', 'hover:bg-slate-700');
+            } else {
+                btn.innerText = "Show Suggested Answers";
+                btn.classList.replace('bg-slate-600', 'bg-indigo-600');
+                btn.classList.replace('hover:bg-slate-700', 'hover:bg-indigo-700');
+            }
+        }
+    </script>
+</body>
+</html>
